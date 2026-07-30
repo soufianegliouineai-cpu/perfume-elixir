@@ -191,11 +191,11 @@ input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-app
       <div id="searchResults" class="absolute z-10 w-full mt-1 bg-gray-900 dark:bg-gray-800 border border-gray-700 rounded-lg max-h-60 overflow-y-auto hidden shadow-xl"></div>
     </div>
     <div class="flex flex-wrap gap-1 mb-4 border-b border-gray-800 dark:border-gray-700 pb-2">
-      <button onclick="filterMixes('all')" class="tab-btn active" id="tab-all">All ✨</button>
-      <button onclick="filterMixes('best')" class="tab-btn" id="tab-best">🏆 Top 10</button>
-      <button onclick="filterMixes('men')" class="tab-btn" id="tab-men">👨 Men (10)</button>
-      <button onclick="filterMixes('women')" class="tab-btn" id="tab-women">👩 Women (10)</button>
-      <button onclick="filterMixes('niche')" class="tab-btn" id="tab-niche">🧪 Niche (10)</button>
+      <button onclick="filterMixes('all')" class="tab-btn active" id="tab-all">All ✨ (15)</button>
+      <button onclick="filterMixes('best')" class="tab-btn" id="tab-best">🏆 Top 10 (5)</button>
+      <button onclick="filterMixes('men')" class="tab-btn" id="tab-men">👨 Men (4)</button>
+      <button onclick="filterMixes('women')" class="tab-btn" id="tab-women">👩 Women (3)</button>
+      <button onclick="filterMixes('niche')" class="tab-btn" id="tab-niche">🧪 Niche (3)</button>
     </div>
     <div id="mixList" class="space-y-2 max-h-[500px] overflow-y-auto pr-1"></div>
     <div id="mixDetail" class="hidden mt-6 composition-box p-5 rounded-xl"></div>
@@ -564,13 +564,37 @@ function renderComment(c) {
 // MIXER FUNCTIONS
 function filterMixes(filter) {
   document.querySelectorAll('[id^="tab-"]').forEach(b => b.classList.remove('active'));
-  document.getElementById('tab-'+filter).classList.add('active');
+  const btn = document.getElementById('tab-'+filter);
+  if (btn) btn.classList.add('active');
   renderMixList(filter);
+  updateTabCounts();
   document.getElementById('mixDetail').classList.add('hidden');
 }
 function renderMixList(filter) {
+  if (!allMixes || allMixes.length === 0) {
+    document.getElementById('mixList').innerHTML = '<div class="text-gray-500 text-sm text-center py-8">Loading mixes...</div>';
+    return;
+  }
   const filtered = filter === 'all' ? allMixes : allMixes.filter(m => m.type === filter);
-  document.getElementById('mixList').innerHTML = filtered.map(renderMixItem).join('');
+  const listEl = document.getElementById('mixList');
+  if (!listEl) return;
+  if (filtered.length === 0) {
+    listEl.innerHTML = '<div class="text-gray-500 text-sm text-center py-8">No mixes found in this category.</div>';
+    return;
+  }
+  listEl.innerHTML = filtered.map(renderMixItem).join('');
+}
+
+function updateTabCounts() {
+  const counts = { all: allMixes.length, best: allMixes.filter(m=>m.id&&m.id.startsWith("B")).length, men: allMixes.filter(m=>m.id&&m.id.startsWith("M")).length, women: allMixes.filter(m=>m.id&&m.id.startsWith("W")).length, niche: allMixes.filter(m=>m.id&&m.id.startsWith("U")).length };
+  const tabMen = document.getElementById("tab-men");
+  const tabWomen = document.getElementById("tab-women");
+  const tabNiche = document.getElementById("tab-niche");
+  if (tabMen) tabMen.textContent = "👨 Men (" + counts.men + ")";
+  if (tabWomen) tabWomen.textContent = "👩 Women (" + counts.women + ")";
+  if (tabNiche) tabNiche.textContent = "🧪 Niche (" + counts.niche + ")";
+  const tabAll = document.getElementById("tab-all");
+  if (tabAll) tabAll.textContent = "All ✨ (" + counts.all + ")";
 }
 function searchMix() {
   const query = document.getElementById('mixSearch').value.toLowerCase();
@@ -667,7 +691,7 @@ function renderComment(c) { return renderComment(c); }
 document.addEventListener('DOMContentLoaded', function() {
   document.getElementById('compositionsList').innerHTML = '<h3 class="text-sm font-bold text-gray-500 mb-3 uppercase tracking-wider">🏆 Top Viral Combos</h3><div class="space-y-3">' + topMixes.map(c => renderCombo(c, 'top')).join('') + '</div><h3 class="text-sm font-bold text-gray-500 mb-3 mt-8 uppercase tracking-wider">👨 Men\'s Combos</h3><div class="space-y-3">' + menMixes.map(c => renderCombo(c, 'men')).join('') + '</div><h3 class="text-sm font-bold text-gray-500 mb-3 mt-8 uppercase tracking-wider">👩 Women\'s Combos</h3><div class="space-y-3">' + womenMixes.map(c => renderCombo(c, 'women')).join('') + '</div><h3 class="text-sm font-bold text-gray-500 mb-3 mt-8 uppercase tracking-wider">🧪 Unisex & Niche Combos</h3><div class="space-y-3">' + nicheMixes.map(c => renderCombo(c, 'niche')).join('') + '</div>';
   
-  renderMixList('all');
+  renderMixList('all'); updateTabCounts();
   renderQuickMixes();
   populateCompare();
 
