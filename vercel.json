@@ -1,0 +1,7 @@
+{
+  "framework": "vite",
+  "buildCommand": "echo 'No build needed for static site'",
+  "devCommand": "echo 'Static site'",
+  "installCommand": "echo 'No install needed'",
+  "outputDirectory": "public"
+}
