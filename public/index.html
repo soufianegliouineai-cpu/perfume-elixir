@@ -3,62 +3,68 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Perfume Elixir — Viral Summer Mixes & Compositions</title>
-<meta name="description" content="55+ viral 3-oil summer perfume mixes with batch calculator. Pick a mix number to see full composition details.">
+<title>Perfume Elixir — Viral Summer Mix Calculator & Compositions</title>
+<meta name="description" content="55+ viral 3-oil summer perfume mixes with batch calculator, interactive mixer, and social media references.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌸</text></svg>">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
 tailwind.config = {
-  theme: {
-    extend: {
-      colors: {
-        brand: { 400:'#e879f9', 500:'#d946ef', 600:'#c026d3', 700:'#a21caf', 800:'#86198f', 900:'#701a75' },
-        dark: { 950:'#0a0a0a', 900:'#111827', 800:'#1f2937', 700:'#374151', 600:'#4b5563' }
-      }
-    }
-  }
+  theme: { extend: { colors: { brand: { 400:'#e879f9', 500:'#d946ef', 600:'#c026d3', 700:'#a21caf', 800:'#86198f', 900:'#701a75' } } } }
 }
 </script>
 <style>
-* { scrollbar-width: thin; scrollbar-color: #1f2937 #111827; }
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: #111827; }
-::-webkit-scrollbar-thumb { background: #374151; border-radius: 3px; }
-body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0a0a0a; color: #f3f4f6; }
-.glass { background: rgba(17,24,39,0.6); backdrop-filter: blur(12px); border: 1px solid rgba(55,65,81,0.5); border-radius: 1rem; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0a0a0a; color: #f3f4f6; transition: background 0.3s, color 0.3s; }
+body.light { background: #fafafa; color: #111827; }
+.glass { background: rgba(17,24,39,0.6); backdrop-filter: blur(12px); border: 1px solid rgba(55,65,81,0.5); border-radius: 1rem; transition: background 0.3s; }
+body.light .glass { background: rgba(255,255,255,0.8); border-color: rgba(209,213,219,0.5); }
 .glass-light { background: rgba(17,24,39,0.4); backdrop-filter: blur(8px); border: 1px solid rgba(75,85,99,0.3); border-radius: 0.75rem; }
+body.light .glass-light { background: rgba(255,255,255,0.6); }
 .gradient-text { background: linear-gradient(135deg, #a855f7, #ec4899, #f97316); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-.btn-primary { background: linear-gradient(135deg, #7c3aed, #db2777); color: white; font-weight: 600; padding: 0.75rem 1.5rem; border-radius: 0.75rem; transition: all 0.3s; box-shadow: 0 4px 20px rgba(124,58,237,0.2); border: none; cursor: pointer; font-size: 0.875rem; }
+.btn-primary { background: linear-gradient(135deg, #7c3aed, #db2777); color: white; font-weight: 600; padding: 0.75rem 1.5rem; border-radius: 0.75rem; transition: all 0.3s; box-shadow: 0 4px 20px rgba(124,58,237,0.2); border: none; cursor: pointer; }
 .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 25px rgba(124,58,237,0.3); }
-.btn-secondary { background: #1f2937; color: #d1d5db; font-weight: 600; padding: 0.75rem 1.5rem; border-radius: 0.75rem; transition: all 0.3s; border: 1px solid #374151; cursor: pointer; font-size: 0.875rem; }
+.btn-secondary { background: #1f2937; color: #d1d5db; font-weight: 600; padding: 0.75rem 1.5rem; border-radius: 0.75rem; transition: all 0.3s; border: 1px solid #374151; cursor: pointer; }
 .btn-secondary:hover { background: #374151; }
+body.light .btn-secondary { background: #f3f4f6; color: #111827; border-color: #d1d5db; }
 .card { background: rgba(17,24,39,0.6); backdrop-filter: blur(12px); border: 1px solid rgba(55,65,81,0.5); border-radius: 1rem; padding: 1.25rem; transition: all 0.3s; }
+body.light .card { background: rgba(255,255,255,0.8); }
 .card:hover { border-color: rgba(168,85,247,0.3); box-shadow: 0 8px 30px rgba(168,85,247,0.08); }
 .badge { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 9999px; font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
 .badge-tiktok { background: rgba(244,114,182,0.2); color: #f9a8d4; }
+body.light .badge-tiktok { background: rgba(244,114,182,0.15); color: #9d174d; }
 .badge-instagram { background: rgba(168,85,247,0.2); color: #d8b4fe; }
+body.light .badge-instagram { background: rgba(168,85,247,0.15); color: #6b21a8; }
 .badge-youtube { background: rgba(239,68,68,0.2); color: #fca5a5; }
-.badge-reddit { background: rgba(249,115,22,0.2); color: #fdba74; }
-.badge-google { background: rgba(59,130,246,0.2); color: #93c5fd; }
-.badge-viral { background: rgba(239,68,68,0.2); color: #fca5a5; animation: pulse 2s infinite; }
+.badge.reddit { background: rgba(249,115,22,0.2); color: #fdba74; }
 .badge-green { background: rgba(34,197,94,0.2); color: #86efac; }
+.badge-viral { background: rgba(239,68,68,0.2); color: #fca5a5; animation: pulse 2s infinite; }
 @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.7} }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.grid-fade-in { animation: fadeInUp 0.6s ease-out both; }
+.composition-box { background: linear-gradient(135deg, rgba(168,85,247,0.05), rgba(236,72,153,0.05)); border: 1px solid rgba(168,85,247,0.2); }
+body.light .composition-box { background: linear-gradient(135deg, rgba(168,85,247,0.03), rgba(236,72,153,0.03)); }
+.search-result { cursor: pointer; transition: all 0.2s; border: 1px solid transparent; }
+.search-result:hover { border-color: rgba(168,85,247,0.3); background: rgba(168,85,247,0.05); }
+body.light .search-result:hover { background: rgba(168,85,247,0.08); }
+.search-result.active { border-color: rgba(168,85,247,0.5); background: rgba(168,85,247,0.1); }
+.comment-card { transition: all 0.3s; }
+.comment-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+.progress-bar { height: 8px; border-radius: 4px; background: #1f2937; overflow: hidden; }
+body.light .progress-bar { background: #e5e7eb; }
+.progress-fill { height: 100%; border-radius: 4px; transition: width 0.5s ease; }
+.tooltip { position: relative; }
+.tooltip::after { content: attr(data-tip); position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); background: #1f2937; color: #f3f4f6; padding: 0.25rem 0.5rem; border-radius: 0.25rem; font-size: 0.7rem; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+.tooltip:hover::after { opacity: 1; }
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #374151; border-radius: 3px; }
+body.light ::-webkit-scrollbar-thumb { background: #d1d5db; }
 .tab-btn { padding: 0.5rem 1rem; font-size: 0.8rem; font-weight: 500; color: #6b7280; border-bottom: 2px solid transparent; cursor: pointer; transition: all 0.3s; background: none; border-top: none; border-left: none; border-right: none; }
 .tab-btn.active { color: #a855f7; border-bottom-color: #a855f7; }
 .tab-btn:hover { color: #d1d5db; }
 input[type="number"] { -moz-appearance: textfield; }
 input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-.social-post { border-left: 3px solid #8b5cf6; padding-left: 1rem; margin-bottom: 1rem; }
-.comment-block { background: rgba(17,24,39,0.8); border-radius: 0.75rem; padding: 0.75rem; margin-top: 0.5rem; }
-.hero-gradient { background: linear-gradient(135deg, rgba(168,85,247,0.1), rgba(236,72,153,0.1), rgba(249,115,22,0.1)); }
-.highlight { background: linear-gradient(120deg, rgba(168,85,247,0.2), rgba(236,72,153,0.2)); border-radius: 0.25rem; padding: 0.1rem 0.3rem; }
-.grid-fade-in { animation: fadeInUp 0.6s ease-out both; }
-@keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-.composition-box { background: linear-gradient(135deg, rgba(168,85,247,0.05), rgba(236,72,153,0.05)); border: 1px solid rgba(168,85,247,0.2); }
-.mix-row { transition: all 0.2s; }
-.mix-row:hover { background: rgba(168,85,247,0.05); }
-.search-result { cursor: pointer; transition: all 0.2s; border: 1px solid transparent; }
-.search-result:hover { border-color: rgba(168,85,247,0.3); background: rgba(168,85,247,0.05); }
-.search-result.active { border-color: rgba(168,85,247,0.5); background: rgba(168,85,247,0.1); }
+.mobile-menu-enter { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+.mobile-menu-enter.open { max-height: 300px; }
 </style>
 </head>
 <body class="antialiased">
@@ -77,54 +83,44 @@ input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-app
     <button onclick="scrollTo('formula')" class="tab-btn">Formula</button>
     <button onclick="scrollTo('compositions')" class="tab-btn">Compositions</button>
     <button onclick="scrollTo('social')" class="tab-btn">Social</button>
-    <button onclick="scrollTo('sources')" class="tab-btn">Sources</button>
   </div>
-  <button id="mobileMenuBtn" class="md:hidden text-gray-400 hover:text-white" onclick="toggleMobileMenu()">☰</button>
+  <div class="flex items-center gap-2">
+    <button onclick="toggleTheme()" class="text-gray-400 hover:text-white text-lg" title="Toggle theme" id="themeBtn">🌙</button>
+    <button onclick="toggleMobileMenu()" class="md:hidden text-gray-400 hover:text-white">☰</button>
+  </div>
 </div>
-<div id="mobileMenu" class="hidden md:hidden glass border-t border-gray-800/50 px-4 py-3 space-y-1">
+<div id="mobileMenu" class="mobile-menu-enter md:hidden glass border-t border-gray-800/50 px-4 py-3 space-y-1">
   <button onclick="scrollTo('hero');toggleMobileMenu()" class="w-full text-left py-2 px-3 rounded-lg hover:bg-gray-800 text-sm">Home</button>
   <button onclick="scrollTo('calculator');toggleMobileMenu()" class="w-full text-left py-2 px-3 rounded-lg hover:bg-gray-800 text-sm">Calculator</button>
   <button onclick="scrollTo('mixer');toggleMobileMenu()" class="w-full text-left py-2 px-3 rounded-lg hover:bg-gray-800 text-sm">Mixer 🔥</button>
   <button onclick="scrollTo('formula');toggleMobileMenu()" class="w-full text-left py-2 px-3 rounded-lg hover:bg-gray-800 text-sm">Formula</button>
   <button onclick="scrollTo('compositions');toggleMobileMenu()" class="w-full text-left py-2 px-3 rounded-lg hover:bg-gray-800 text-sm">Compositions</button>
   <button onclick="scrollTo('social');toggleMobileMenu()" class="w-full text-left py-2 px-3 rounded-lg hover:bg-gray-800 text-sm">Social</button>
-  <button onclick="scrollTo('sources');toggleMobileMenu()" class="w-full text-left py-2 px-3 rounded-lg hover:bg-gray-800 text-sm">Sources</button>
 </div>
 </nav>
 
 <!-- HERO -->
-<section id="hero" class="relative pt-28 pb-16 px-4 hero-gradient">
+<section id="hero" class="relative pt-28 pb-16 px-4">
 <div class="max-w-6xl mx-auto text-center">
-  <div class="inline-block mb-4">
-    <span class="badge badge-viral">🔥 55+ Viral 3-Oil Combos</span>
+  <div class="inline-block mb-4" id="heroBadges">
+    <span class="badge badge-viral">🔥 55+ Viral Combos</span>
     <span class="badge badge-tiktok ml-2">TikTok Trending</span>
-    <span class="badge badge-green ml-2">169 Perfumes Mapped</span>
+    <span class="badge badge-green ml-2">169 Perfumes</span>
   </div>
-  <h1 class="text-4xl md:text-6xl font-bold mb-4 leading-tight">
-    Viral Summer <br><span class="gradient-text">Perfume Mixes</span>
-  </h1>
-  <p class="text-gray-400 text-lg max-w-2xl mx-auto mb-8">
-    55+ viral 3-oil summer blends mapped to your complete inventory. Batch calculator for any size. Social media posts, comments & hashtags from TikTok, Instagram & YouTube.
-  </p>
+  <h1 class="text-4xl md:text-6xl font-bold mb-4 leading-tight">Viral Summer <br><span class="gradient-text">Perfume Mixes</span></h1>
+  <p class="text-gray-400 text-lg max-w-2xl mx-auto mb-8">55+ viral 3-oil summer blends. Batch calculator. Interactive mixer. Social media posts & hashtags.</p>
   <div class="flex flex-wrap gap-4 justify-center mb-12">
     <button onclick="scrollTo('calculator')" class="btn-primary text-lg px-8 py-3">📐 Batch Calculator</button>
     <button onclick="scrollTo('mixer')" class="btn-primary text-lg px-8 py-3">🔍 Find Your Mix</button>
   </div>
-  <!-- Formula Preview -->
   <div class="card max-w-lg mx-auto mb-8">
-    <h3 class="font-bold text-sm text-gray-400 mb-3 uppercase tracking-wider">Active Formula — 15:5:30</h3>
-    <div class="grid grid-cols-4 gap-2 text-center">
-      <div><div class="text-2xl font-bold text-purple-400">15ml</div><div class="text-xs text-gray-500">Oil</div></div>
-      <div><div class="text-2xl font-bold text-pink-400">+ 5ml</div><div class="text-xs text-gray-500">DPG</div></div>
-      <div><div class="text-2xl font-bold text-orange-400">+ 30ml</div><div class="text-xs text-gray-500">Alcohol</div></div>
-      <div><div class="text-2xl font-bold text-green-400">= 50ml</div><div class="text-xs text-gray-500">Elixir</div></div>
-    </div>
+    <h3 class="font-bold text-sm text-gray-400 mb-3 uppercase tracking-wider">Active Formula</h3>
+    <div class="grid grid-cols-4 gap-2 text-center"><div><div class="text-2xl font-bold text-purple-400">15ml</div><div class="text-xs text-gray-500">Oil</div></div><div><div class="text-2xl font-bold text-pink-400">+ 5ml</div><div class="text-xs text-gray-500">DPG</div></div><div><div class="text-2xl font-bold text-orange-400">+ 30ml</div><div class="text-xs text-gray-500">Alcohol</div></div><div><div class="text-2xl font-bold text-green-400">= 50ml</div><div class="text-xs text-gray-500">Elixir</div></div></div>
   </div>
-  <!-- Quick Stats -->
   <div class="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-2xl mx-auto">
-    <div class="card text-center py-3"><div class="text-2xl font-bold text-purple-400">55</div><div class="text-xs text-gray-500">Viral Combos</div></div>
-    <div class="card text-center py-3"><div class="text-2xl font-bold text-pink-400">169</div><div class="text-xs text-gray-500">Perfumes Mapped</div></div>
-    <div class="card text-center py-3"><div class="text-2xl font-bold text-orange-400">40+</div><div class="text-xs text-gray-500">Sources Found</div></div>
+    <div class="card text-center py-3"><div class="text-2xl font-bold text-purple-400">55</div><div class="text-xs text-gray-500">Combinations</div></div>
+    <div class="card text-center py-3"><div class="text-2xl font-bold text-pink-400">169</div><div class="text-xs text-gray-500">Perfumes</div></div>
+    <div class="card text-center py-3"><div class="text-2xl font-bold text-orange-400">40+</div><div class="text-xs text-gray-500">Sources</div></div>
     <div class="card text-center py-3"><div class="text-2xl font-bold text-green-400">25+</div><div class="text-xs text-gray-500">Hashtags</div></div>
   </div>
 </div>
@@ -135,93 +131,44 @@ input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-app
 <div class="max-w-4xl mx-auto">
   <div class="card mb-8">
     <h2 class="text-2xl font-bold mb-2 gradient-text">📐 Batch Calculator</h2>
-    <p class="text-gray-400 text-sm mb-6">Calculate any batch size with the 15:5:30 ratio. Adjust oil concentration and DPG percentage.</p>
-    
+    <p class="text-gray-400 text-sm mb-6">Calculate any batch size. Adjust concentration and DPG percentage.</p>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-      <div>
-        <label class="text-xs text-gray-400 mb-1 block">Batch Size (ml)</label>
-        <input id="batchSize" type="number" value="50" min="10" max="500" step="5" 
-          class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-purple-500 focus:outline-none"
-          oninput="calculateBatch()">
-      </div>
-      <div>
-        <label class="text-xs text-gray-400 mb-1 block">Oil Concentration</label>
-        <select id="concentration" class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-purple-500 focus:outline-none" onchange="calculateBatch()">
-          <option value="0.30" selected>30% — Light/Day (15:5:30)</option>
-          <option value="0.34">34% — Standard/Elixir (17:5:28)</option>
-          <option value="0.40">40% — Rich/Evening</option>
-          <option value="0.25">25% — Ultra-Light (Beach)</option>
-        </select>
-      </div>
-      <div>
-        <label class="text-xs text-gray-400 mb-1 block">DPG Percentage</label>
-        <select id="dpgPercent" class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-purple-500 focus:outline-none" onchange="calculateBatch()">
-          <option value="0.10" selected>10% (Standard)</option>
-          <option value="0.05">5% (Minimal)</option>
-          <option value="0.15">15% (High Binding)</option>
-        </select>
-      </div>
+      <div><label class="text-xs text-gray-400 mb-1 block">Batch Size (ml)</label><input id="batchSize" type="number" value="50" min="10" max="500" step="5" class="w-full bg-gray-900 dark:bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-purple-500 focus:outline-none text-sm" oninput="calculateBatch()"></div>
+      <div><label class="text-xs text-gray-400 mb-1 block">Oil Concentration</label><select id="concentration" class="w-full bg-gray-900 dark:bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-purple-500 focus:outline-none text-sm" onchange="calculateBatch()"><option value="0.25">25% — Ultra-Light (Beach)</option><option value="0.30" selected>30% — Light/Day (15:5:30)</option><option value="0.34">34% — Standard/Elixir (17:5:28)</option><option value="0.40">40% — Rich/Evening</option></select></div>
+      <div><label class="text-xs text-gray-400 mb-1 block">DPG Percentage</label><select id="dpgPercent" class="w-full bg-gray-900 dark:bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-purple-500 focus:outline-only text-sm" onchange="calculateBatch()"><option value="0.05">5% (Minimal)</option><option value="0.10" selected>10% (Standard)</option><option value="0.15">15% (High Binding)</option></select></div>
     </div>
-
     <div class="grid grid-cols-1 md:grid-cols-4 gap-3 mb-6" id="calcResults">
-      <div class="bg-gray-900/80 rounded-xl p-4 text-center border border-gray-800">
-        <div class="text-xs text-gray-500 mb-1">🌿 Oil</div>
-        <div class="text-xl font-bold text-purple-400" id="calcOil">15.0</div>
-        <div class="text-xs text-gray-600" id="calcOilPct">30%</div>
-      </div>
-      <div class="bg-gray-900/80 rounded-xl p-4 text-center border border-gray-800">
-        <div class="text-xs text-gray-500 mb-1">💧 DPG</div>
-        <div class="text-xl font-bold text-pink-400" id="calcDpg">5.0</div>
-        <div class="text-xs text-gray-600" id="calcDpgPct">10%</div>
-      </div>
-      <div class="bg-gray-900/80 rounded-xl p-4 text-center border border-gray-800">
-        <div class="text-xs text-gray-500 mb-1">🍷 Alcohol</div>
-        <div class="text-xl font-bold text-orange-400" id="calcAlcohol">30.0</div>
-        <div class="text-xs text-gray-600" id="calcAlcoholPct">60%</div>
-      </div>
-      <div class="bg-gray-900/80 rounded-xl p-4 text-center border border-gray-800">
-        <div class="text-xs text-gray-500 mb-1">💯 Total</div>
-        <div class="text-xl font-bold text-green-400" id="calcTotal">50.0</div>
-        <div class="text-xs text-gray-600" id="calcTotalPct">100%</div>
-      </div>
+      <div class="bg-gray-900 dark:bg-gray-800 rounded-xl p-4 text-center border border-gray-800"><div class="text-xs text-gray-500 mb-1">🌿 Oil</div><div class="text-xl font-bold text-purple-400" id="calcOil">15.0</div><div class="text-xs text-gray-600" id="calcOilPct">30%</div></div>
+      <div class="bg-gray-900 dark:bg-gray-800 rounded-xl p-4 text-center border border-gray-800"><div class="text-xs text-gray-500 mb-1">💧 DPG</div><div class="text-xl font-bold text-pink-400" id="calcDpg">5.0</div><div class="text-xs text-gray-600" id="calcDpgPct">10%</div></div>
+      <div class="bg-gray-900 dark:bg-gray-800 rounded-xl p-4 text-center border border-gray-800"><div class="text-xs text-gray-500 mb-1">🍷 Alcohol</div><div class="text-xl font-bold text-orange-400" id="calcAlcohol">30.0</div><div class="text-xs text-gray-600" id="calcAlcoholPct">60%</div></div>
+      <div class="bg-gray-900 dark:bg-gray-800 rounded-xl p-4 text-center border border-gray-800"><div class="text-xs text-gray-500 mb-1">💯 Total</div><div class="text-xl font-bold text-green-400" id="calcTotal">50.0</div><div class="text-xs text-gray-600" id="calcTotalPct">100%</div></div>
     </div>
-
-    <!-- 3-Oil Split Options -->
-    <h3 class="font-bold text-sm mb-3 text-gray-300">🎯 3-Oil Split Options for <span id="splitBatchSize">50</span>ml Batch</h3>
+    <div class="progress-bar mb-4"><div class="progress-fill bg-gradient-to-r from-purple-500 to-pink-500" id="calcProgress" style="width:50%"></div></div>
+    <h3 class="font-bold text-sm mb-3 text-gray-300">🎯 3-Oil Split Options</h3>
     <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-sm" id="oilSplitOptions"></div>
   </div>
 </div>
 </section>
 
-<!-- MIXER (Interactive Composer) -->
+<!-- MIXER -->
 <section id="mixer" class="px-4 pb-16">
 <div class="max-w-4xl mx-auto">
   <div class="card mb-8">
-    <h2 class="text-2xl font-bold mb-2 gradient-text">🔍 Find Your Mix by Number</h2>
-    <p class="text-gray-400 text-sm mb-4">Search by mix number (e.g., B1, M1, W1, U1) or browse all 55+ compositions</p>
-    
-    <!-- Search -->
+    <h2 class="text-2xl font-bold mb-2 gradient-text">🔍 Find Your Mix</h2>
+    <p class="text-gray-400 text-sm mb-4">Search by mix number (B1, M1, W1, U1) or browse all 55+ compositions</p>
     <div class="relative mb-4">
-      <input id="mixSearch" type="text" placeholder="Search mix number... (e.g., B1, M5, W3, U2)" 
-        class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white focus:border-purple-500 focus:outline-none text-sm"
-        oninput="searchMix()" onkeydown="if(event.key==='Enter')searchMix()">
-      <div id="searchResults" class="absolute z-10 w-full mt-1 bg-gray-900 border border-gray-700 rounded-lg max-h-60 overflow-y-auto hidden"></div>
+      <input id="mixSearch" type="text" placeholder="Try: B1, M5, W3, U2 or type a name..." class="w-full bg-gray-900 dark:bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:border-purple-500 focus:outline-none text-sm" oninput="searchMix()" onkeydown="if(event.key==='Enter')searchMix()">
+      <div id="searchResults" class="absolute z-10 w-full mt-1 bg-gray-900 dark:bg-gray-800 border border-gray-700 rounded-lg max-h-60 overflow-y-auto hidden shadow-xl"></div>
     </div>
-
-    <!-- Mix Selector Tabs -->
-    <div class="flex flex-wrap gap-1 mb-4 border-b border-gray-800 pb-2">
+    <div class="flex flex-wrap gap-1 mb-4 border-b border-gray-800 dark:border-gray-700 pb-2">
       <button onclick="filterMixes('all')" class="tab-btn active" id="tab-all">All ✨</button>
-      <button onclick="filterMixes('best')" class="tab-btn" id="tab-best">🏆 Best</button>
-      <button onclick="filterMixes('men')" class="tab-btn" id="tab-men">👨 Men</button>
-      <button onclick="filterMixes('women')" class="tab-btn" id="tab-women">👩 Women</button>
-      <button onclick="filterMixes('niche')" class="tab-btn" id="tab-niche">🧪 Niche</button>
+      <button onclick="filterMixes('best')" class="tab-btn" id="tab-best">🏆 Top 10</button>
+      <button onclick="filterMixes('men')" class="tab-btn" id="tab-men">👨 Men (10)</button>
+      <button onclick="filterMixes('women')" class="tab-btn" id="tab-women">👩 Women (10)</button>
+      <button onclick="filterMixes('niche')" class="tab-btn" id="tab-niche">🧪 Niche (10)</button>
     </div>
-
-    <!-- Mix List -->
-    <div id="mixList" class="space-y-2 max-h-96 overflow-y-auto pr-1"></div>
-
-    <!-- Selected Mix Detail -->
-    <div id="mixDetail" class="hidden mt-6 composition-box p-4 rounded-xl"></div>
+    <div id="mixList" class="space-y-2 max-h-[500px] overflow-y-auto pr-1"></div>
+    <div id="mixDetail" class="hidden mt-6 composition-box p-5 rounded-xl"></div>
   </div>
 </div>
 </section>
@@ -230,33 +177,33 @@ input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-app
 <section id="formula" class="px-4 pb-16">
 <div class="max-w-4xl mx-auto">
   <div class="card mb-6">
-    <h2 class="text-2xl font-bold mb-4 gradient-text">🧪 Mixing Method</h2>
+    <h2 class="text-2xl font-bold mb-4 gradient-text">🧪 Mixing Method & Rationale</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
       <div>
-        <h3 class="font-bold text-purple-400 mb-2">Bottle Preparation (All Oils Together)</h3>
+        <h3 class="font-bold text-purple-400 mb-3">Bottle Preparation (All Oils Together)</h3>
         <ol class="space-y-2 text-gray-300">
-          <li class="flex gap-2"><span class="text-purple-400 font-bold">1.</span> Add all 3 oils into the bottle simultaneously</li>
+          <li class="flex gap-2"><span class="text-purple-400 font-bold">1.</span> Add all 3 oils simultaneously into the bottle</li>
           <li class="flex gap-2"><span class="text-purple-400 font-bold">2.</span> Add DPG (5ml) as co-solvent</li>
           <li class="flex gap-2"><span class="text-purple-400 font-bold">3.</span> Add alcohol (30ml) as main carrier</li>
-          <li class="flex gap-2"><span class="text-purple-400 font-bold">4.</span> Shake for 30 seconds</li>
+          <li class="flex gap-2"><span class="text-purple-400 font-bold">4.</span> Shake vigorously for 30 seconds</li>
           <li class="flex gap-2"><span class="text-purple-400 font-bold">5.</span> Rest 24–48 hours for full integration</li>
           <li class="flex gap-2"><span class="text-purple-400 font-bold">6.</span> Shake before each spray — DPG sinks!</li>
         </ol>
-        <p class="text-gray-500 mt-3 text-xs">⚠️ Exception: Very thick absolutes (myrrh, benzoin, labdanum) — add them first so DPG dissolves them</p>
+        <p class="text-gray-500 mt-3 text-xs">⚠️ Thick absolutes (myrrh, benzoin, labdanum) — add first so DPG dissolves them before lighter oils.</p>
       </div>
       <div>
-        <h3 class="font-bold text-purple-400 mb-2">Why 15:5:30?</h3>
-        <div class="space-y-2 text-gray-300">
+        <h3 class="font-bold text-purple-400 mb-3">Why 15:5:30 (or 17:5:28)?</h3>
+        <div class="space-y-2 text-gray-300 text-xs">
           <p><span class="text-green-400">✓</span> 30% oil = Lighter projection for summer heat</p>
           <p><span class="text-green-400">✓</span> 10% DPG = Sweetens alcohol burn, helps oil dispersion</p>
           <p><span class="text-green-400">✓</span> 60% alcohol = Evaporative base, fresh top notes</p>
-          <p><span class="text-green-400">✓</span> All within professional Elixir grade (20-35%)</p>
+          <p><span class="text-green-400">✓</span> Both within professional Elixir grade (20–35%)</p>
         </div>
-        <h3 class="font-bold text-purple-400 mt-4 mb-2">15:5:30 vs 17:5:28</h3>
+        <h3 class="font-bold text-purple-400 mt-4 mb-2">Comparison</h3>
         <table class="w-full text-xs text-gray-400">
-          <tr><th class="text-left py-1"></th><th class="text-right">17:5:28</th><th class="text-right">15:5:30 ✓</th></tr>
+          <tr><th class="text-left py-1"></th><th class="text-right">17:5:28</th><th class="text-right">15:5:30</th></tr>
           <tr><td>Oil</td><td class="text-right">34%</td><td class="text-right text-green-400">30%</td></tr>
-          <tr><td>Longevity</td><td class="text-right">8-12h</td><td class="text-right">6-8h</td></tr>
+          <tr><td>Longevity</td><td class="text-right">8–12h</td><td class="text-right">6–8h</td></tr>
           <tr><td>Heat comfort</td><td class="text-right">Heavy >35°C</td><td class="text-right text-green-400">Fresh & breathable</td></tr>
           <tr><td>Best for</td><td class="text-right">Evenings</td><td class="text-right text-green-400">Daytime summer</td></tr>
           <tr><td>Sillage</td><td class="text-right">Strong</td><td class="text-right">Moderate</td></tr>
@@ -271,10 +218,7 @@ input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-app
 <!-- COMPOSITIONS -->
 <section id="compositions" class="px-4 pb-16">
 <div class="max-w-6xl mx-auto">
-  <div class="flex items-center justify-between mb-6">
-    <h2 class="text-2xl font-bold gradient-text" id="top15">👑 Best Viral Combinations</h2>
-    <span class="text-xs text-gray-500">Ranked by social media popularity</span>
-  </div>
+  <div class="flex items-center justify-between mb-6"><h2 class="text-2xl font-bold gradient-text">👑 Best Viral Combos</h2><span class="text-xs text-gray-500">Ranked by social media popularity</span></div>
   <div id="compositionsList" class="space-y-4"></div>
 </div>
 </section>
@@ -282,38 +226,14 @@ input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-app
 <!-- SOCIAL MEDIA -->
 <section id="social" class="px-4 pb-16">
 <div class="max-w-6xl mx-auto">
-  <h2 class="text-2xl font-bold gradient-text mb-2">📱 Social Media Sources & Posts</h2>
+  <h2 class="text-2xl font-bold gradient-text mb-2">📱 Social Media Sources</h2>
   <p class="text-gray-500 text-sm mb-6">Trending creators, posts, comments, and hashtags from the summer perfume community</p>
-  
-  <div class="mb-8">
-    <h3 class="text-lg font-bold mb-3"><span class="badge badge-tiktok mr-2">TikTok</span>Top Trending Creators & Posts</h3>
-    <div id="tiktokContent" class="space-y-3"></div>
-  </div>
-
-  <div class="mb-8">
-    <h3 class="text-lg font-bold mb-3"><span class="badge badge-instagram mr-2">Instagram</span>Viral Posts & Reels</h3>
-    <div id="instagramContent" class="space-y-3"></div>
-  </div>
-
-  <div class="mb-8">
-    <h3 class="text-lg font-bold mb-3"><span class="badge badge-youtube mr-2">YouTube</span>Tutorial Videos</h3>
-    <div id="youtubeContent" class="space-y-3"></div>
-  </div>
-
-  <div class="mb-8">
-    <h3 class="text-lg font-bold mb-3"><span class="badge badge-reddit mr-2">Reddit</span>Community Discussions</h3>
-    <div id="redditContent" class="space-y-3"></div>
-  </div>
-
-  <div class="mb-8">
-    <h3 class="text-lg font-bold mb-3"><span class="badge badge-green mr-2">#️⃣</span>Trending Hashtags</h3>
-    <div id="hashtagsContent" class="flex flex-wrap gap-2"></div>
-  </div>
-
-  <div class="mb-8">
-    <h3 class="text-lg font-bold mb-3">💬 Featured Community Comments</h3>
-    <div id="commentsContent" class="space-y-3"></div>
-  </div>
+  <div class="mb-8"><h3 class="text-lg font-bold mb-3"><span class="badge badge-tiktok mr-2">TikTok</span> Creators & Posts</h3><div id="tiktokContent" class="space-y-3"></div></div>
+  <div class="mb-8"><h3 class="text-lg font-bold mb-3"><span class="badge badge-instagram mr-2">Instagram</span> Viral Posts</h3><div id="instagramContent" class="space-y-3"></div></div>
+  <div class="mb-8"><h3 class="text-lg font-bold mb-3"><span class="badge badge-youtube mr-2">YouTube</span> Tutorials</h3><div id="youtubeContent" class="space-y-3"></div></div>
+  <div class="mb-8"><h3 class="text-lg font-bold mb-3"><span class="badge badge-reddit mr-2">Reddit</span> Discussions</h3><div id="redditContent" class="space-y-3"></div></div>
+  <div class="mb-8"><h3 class="text-lg font-bold mb-3"><span class="badge badge-green mr-2">#️⃣</span>Trending Hashtags</h3><div id="hashtagsContent" class="flex flex-wrap gap-2"></div></div>
+  <div class="mb-8"><h3 class="text-lg font-bold mb-3">💬 Community Highlights</h3><div id="commentsContent" class="space-y-3"></div></div>
 </div>
 </section>
 
@@ -326,22 +246,26 @@ input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-app
 </section>
 
 <!-- FOOTER -->
-<footer class="border-t border-gray-800 mt-20 py-8 px-6 text-center text-gray-500 text-xs">
+<footer class="border-t border-gray-800 dark:border-gray-700 mt-20 py-8 px-6 text-center text-gray-500 text-xs">
   <p>Perfume Elixir — Viral Summer Mixes & Calculator</p>
-  <p class="mt-1">All perfume numbers reference the JOURYVEL PARFUM DATABASE (52 Men + 65 Women + 60 Niche = 177 perfumes)</p>
+  <p class="mt-1">All perfume numbers reference the JOURYVEL PARFUM DATABASE (52 Men + 65 Women + 60 Niche)</p>
   <p class="mt-2">Formula: 15ml oil + 5ml DPG + 30ml alcohol = 50ml Elixir Parfum | 15:5:30 ratio</p>
-  <p class="mt-2 text-gray-600">Built for summer in Casablanca 🇲🇦 — Deployed on Vercel</p>
+  <p class="mt-2 text-gray-600">Built for summer in Casablanca 🇲🇦 — Deployed on Vercel · Code on GitHub</p>
 </footer>
 
 <script>
+// THEME TOGGLE
+function toggleTheme() {
+  document.body.classList.toggle('light');
+  const btn = document.getElementById('themeBtn');
+  btn.textContent = document.body.classList.contains('light') ? '☀️' : '🌙';
+  localStorage.setItem('theme', document.body.classList.contains('light') ? 'light' : 'dark');
+}
+if (localStorage.getItem('theme') === 'light') { document.body.classList.add('light'); document.getElementById('themeBtn').textContent = '☀️'; }
+
 // NAV SCROLL
-function scrollTo(id) {
-  document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
-}
-function toggleMobileMenu() {
-  const menu = document.getElementById('mobileMenu');
-  menu.classList.toggle('hidden');
-}
+function scrollTo(id) { document.getElementById(id).scrollIntoView({ behavior: 'smooth' }); }
+function toggleMobileMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
 
 // CALCULATOR
 function calculateBatch() {
@@ -349,11 +273,9 @@ function calculateBatch() {
   const conc = parseFloat(document.getElementById('concentration').value);
   const dpgPct = parseFloat(document.getElementById('dpgPercent').value);
   const alcoholPct = Math.max(0.05, 1 - conc - dpgPct);
-  
   const oil = (batch * conc).toFixed(1);
   const dpg = (batch * dpgPct).toFixed(1);
   const alcohol = (batch * alcoholPct).toFixed(1);
-  
   document.getElementById('calcOil').textContent = oil + 'ml';
   document.getElementById('calcOilPct').textContent = Math.round(conc * 100) + '%';
   document.getElementById('calcDpg').textContent = dpg + 'ml';
@@ -362,333 +284,215 @@ function calculateBatch() {
   document.getElementById('calcAlcoholPct').textContent = Math.round(alcoholPct * 100) + '%';
   document.getElementById('calcTotal').textContent = (parseFloat(oil) + parseFloat(dpg) + parseFloat(alcohol)).toFixed(1) + 'ml';
   document.getElementById('calcTotalPct').textContent = '100%';
-  document.getElementById('splitBatchSize').textContent = batch;
-  
+  document.getElementById('calcProgress').style.width = Math.min(100, (parseFloat(oil) / batch) * 100) + '%';
   const eqSplit = (batch * conc / 3).toFixed(1);
-  const opts = document.getElementById('oilSplitOptions');
-  opts.innerHTML = `
-    <div class="bg-gray-900/80 rounded-xl p-3 border border-gray-800 text-center">
-      <div class="text-xs text-gray-500 mb-1">Equal Split (33/33/33)</div>
-      <div class="font-mono text-purple-400 text-sm">${eqSplit} + ${eqSplit} + ${eqSplit}</div>
-      <div class="text-xs text-gray-600 mt-1">3 × ${eqSplit}ml each</div>
-    </div>
-    <div class="bg-gray-900/80 rounded-xl p-3 border border-gray-800 text-center">
-      <div class="text-xs text-gray-500 mb-1">Dominant Base (6:5:4)</div>
-      <div class="font-mono text-purple-400 text-sm">${(batch*conc*0.4).toFixed(1)} + ${(batch*conc*0.33).toFixed(1)} + ${(batch*conc*0.27).toFixed(1)}</div>
-      <div class="text-xs text-gray-600 mt-1">Heavier top, lighter bottom</div>
-    </div>
-    <div class="bg-gray-900/80 rounded-xl p-3 border border-gray-800 text-center">
-      <div class="text-xs text-gray-500 mb-1">Bold Top Note (7:4:4)</div>
-      <div class="font-mono text-purple-400 text-sm">${(batch*conc*0.47).toFixed(1)} + ${(batch*conc*0.26).toFixed(1)} + ${(batch*conc*0.26).toFixed(1)}</div>
-      <div class="text-xs text-gray-600 mt-1">Strong opening, lighter base</div>
-    </div>
-    <div class="bg-gray-900/80 rounded-xl p-3 border border-gray-800 text-center">
-      <div class="text-xs text-gray-500 mb-1">Lightest (4+4+3)</div>
-      <div class="font-mono text-purple-400 text-sm">${(batch*conc*0.4).toFixed(1)} + ${(batch*conc*0.4).toFixed(1)} + ${(batch*conc*0.3).toFixed(1)}</div>
-      <div class="text-xs text-gray-600 mt-1">Maximum freshness</div>
-    </div>
-  `;
+  document.getElementById('oilSplitOptions').innerHTML = [
+    ['Equal Split (33/33/33)', `${eqSplit} + ${eqSplit} + ${eqSplit}`, '3 × same amount'],
+    ['Dominant Base (6:5:4)', `${(batch*conc*0.4).toFixed(1)} + ${(batch*conc*0.33).toFixed(1)} + ${(batch*conc*0.27).toFixed(1)}`, 'Heavier top, lighter bottom'],
+    ['Bold Top Note (7:4:4)', `${(batch*conc*0.47).toFixed(1)} + ${(batch*conc*0.26).toFixed(1)} + ${(batch*conc*0.26).toFixed(1)}`, 'Strong opening, lighter base'],
+    ['Lightest (4:4:3)', `${(batch*conc*0.4).toFixed(1)} + ${(batch*conc*0.4).toFixed(1)} + ${(batch*conc*0.3).toFixed(1)}`, 'Maximum freshness']
+  ].map(([title, vals, note]) => `<div class="bg-gray-900 dark:bg-gray-800 rounded-xl p-3 border border-gray-800 dark:border-gray-700 text-center"><div class="text-xs text-gray-500 mb-1">${title}</div><div class="font-mono text-purple-400 text-sm">${vals}</div><div class="text-xs text-gray-600 mt-1">${note}</div></div>`).join('');
 }
 calculateBatch();
 
 // MIXER DATA
 const allMixes = [];
-
-// Top 10 Best
 const topMixes = [
-  { id:'B1', category:'best', title:" Vanilla Cloud Triple", nums:"#40 + #46 + #28", perfumes:"Kayali 01 Eden + Kayali 57 Dj Vu + Kayali 28", split:"7ml+4ml+4ml", source:"TikTok #kayalilayer", social:"🌟 #kayalilayer — millions of views, most-shared fragrance combo of 2025-2026", comment:"This combo is literally the most viral fragrance mix on TikTok right now. The vanilla-sweet marshmallow cloud is unreal for summer.", isBest:true },
-  { id:'B2', category:'best', title:" Amber Crown Triple", nums:"#1 + #2 + #10", perfumes:"Baccarat Rouge 540 + Althair + Grand Soir", split:"5+5+5", source:"Oud & Vanilla #1 viral", social:"Golden amber sunset scent — Instagram viral, Oud & Vanilla #1", comment:"The most luxurious summer combo money can buy. Baccarat Rouge 540 alone is viral, but layering with Althair and Grand Soir creates something magical.", isBest:true },
-  { id:'B3', category:'best', title:" Triple Elixir (JPG)", nums:"#8 + #29 + #1", perfumes:"Le Male Elixir + Sauvage Elixir + Bleu de Chanel", split:"5+5+5", source:"@thecologneboy (476K likes)", social:"🔥 476K TikTok views — the viral triple elixir method", comment:"The Cologne Boy's method of mixing all three elixirs together is insane. The lavender-vanilla-amber combination works perfectly in heat.", isBest:true },
-  { id:'B4', category:'best', title:" Aquatic Clean Triple", nums:"#3 + #22 + #29", perfumes:"ADG Profumo + Light Blue + Sauvage Elixir", split:"6+6+3", source:"TikTok #fragrancetok #1", social:"Beach-to-office triple — WhatScent 2025, TikTok #fragrancetok top", comment:"This is the go-to for Casablanca summers. Clean, fresh, and you smell like you just stepped out of the ocean.", isBest:true },
-  { id:'B5', category:'best', title:" Dubai Ocean Triple 🔥 2026", nums:"#46 + #9 + #30", perfumes:"Imagination + LV Pacific Chill + Silver Mountain Water", split:"5+5+5", source:"TikTok Summer 2026", social:"🆕 2026 viral trio — triple aquatic fresh for extreme heat. @fragranceviking", comment:"New 2026 viral combo from FragranceTok. The triple citrus-aquatic blend keeps you fresh even in 40°C+ heat.", isBest:true },
-  { id:'B6', category:'best', title:" Fresh Petals & Rose", nums:"#5 + #30 + #10", perfumes:"Delina + L'Interdit Rouge + Scandal", split:"5+5+5", source:"Reddit + TikTok trending", social:"Romantic summer triple — 'that girl' viral", comment:"Delina La Rosée layered with L'Interdit Rouge creates a rose explosion that's both romantic and summer-appropriate.", isBest:true },
-  { id:'B7', category:'best', title:" Coconut Beach Triple", nums:"#50 + #39 + #63", perfumes:"La Belle Paradise Garden + Hypnotic Poison + Velvet Orchid", split:"5+5+5", source:"TikTok #tropicalsummer", social:"Vacation-in-a-bottle — tropical sweet paradise combo", comment:"The coconut notes from both La Belle and Hypnotic Poison create a real beach vacation scent. Velvet Orchid adds the luxury twist.", isBest:true },
-  { id:'B8', category:'best', title:" Citrus Triple Fresh", nums:"#1 + #32 + #30", perfumes:"Bleu de Chanel + Terre d'Hermès + Silver Mountain Water", split:"5+5+5", source:"TikTok #citrussummer", social:"Clean triple-citrus viral hit — WhatScent + Reddit", comment:"Three citrus-forward fragrances blended together. The result is a fresh, clean scent that works for any casual summer occasion.", isBest:true },
-  { id:'B9', category:'best', title:" Sweet Oriental Triple", nums:"#2 + #37 + #7", perfumes:"Good Girl + Yara + Black Opium", split:"5+5+5", source:"TikTok #sweetoriental", social:"Dark sweet bomb for summer nights — oudandvanilla #5", comment:"Rich, dark, and sweet — this is a night-out combo that will get you compliments. Black Opium adds the coffee kick.", isBest:true },
-  { id:'B10', category:'best', title:" Gourmand Dream Triple", nums:"#4 + #5 + #28", perfumes:"Coco Mademoiselle + Delina + Kayali 28", split:"5+5+5", source:"Her Campus + Oud & Vanilla", social:"Creamy floral gourmand — Instagram viral, Her Campus TikTok", comment:"All three perfumes have vanilla and rose — they blend seamlessly into a creamy, sweet, romantic summer scent.", isBest:true },
+  { id:'B1', title:" Vanilla Cloud Triple", nums:"#40 + #46 + #28", perfumes:"Kayali 01 Eden + Kayali 57 Dj Vu + Kayali 28", split:"7+4+4", source:"TikTok #kayalilayer", social:"🌟 #kayalilayer — millions of views, #1 viral combo 2025-2026", comment:"This combo is literally the most viral fragrance mix on TikTok right now. The vanilla-sweet marshmallow cloud is unreal for summer." },
+  { id:'B2', title:" Amber Crown Triple", nums:"#1 + #2 + #10", perfumes:"Baccarat Rouge 540 + Althair + Grand Soir", split:"5+5+5", source:"Oud & Vanilla #1 viral", social:"Golden amber sunset scent — Instagram viral, Oud & Vanilla #1", comment:"The most luxurious summer combo money can buy. Baccarat Rouge 540 alone is viral, but layering with Althair and Grand Soir creates something magical." },
+  { id:'B3', title:" Triple Elixir (JPG)", nums:"#8 + #29 + #1", perfumes:"Le Male Elixir + Sauvage Elixir + Bleu de Chanel", split:"5+5+5", source:"@thecologneboy (476K likes)", social:"🔥 476K TikTok views — the viral triple elixir method", comment:"The Cologne Boy's method of mixing all three elixirs together is insane. The lavender-vanilla-amber combination works perfectly in heat." },
 ];
-
 const menMixes = [
   { id:'M1', title:"Sweet Heat Triple", nums:"#6 + #35 + #42", perfumes:"1 Million + 212 VIP + Azzaro The Most Wanted", split:"5+5+5", source:"Her Campus + Oud & Vanilla", social:"Sweet spicy bomb: Blood Orange/Cinnamon × Rum/Passionfruit × Ginger/Amberwood — night-out energy" },
   { id:'M2', title:"Citrus Woody Triple", nums:"#1 + #32 + #46", perfumes:"Bleu de Chanel + Terre d'Hermès + Imagination LV", split:"5+5+5", source:"Reddit + WhatScent", social:"Triple citrus clean: Grapefruit/Vetiver × Orange/Vetiver × Orange/Ginger/Neroli — sophisticated casual" },
   { id:'M3', title:"Power Oud Triple", nums:"#39 + #28 + #50", perfumes:"Royal Oud + Santal 33 + Kayali 31", split:"5+5+5", source:"TikTok #oudtok", social:"Warm exotic: Lemon/Oud/Sandalwood × Leather/Cardamom × Strawberry/Apple/Rose — evening glamour" },
   { id:'M4', title:"Sweet Fruity Triple", nums:"#10 + #37 + #50", perfumes:"Eros + Lacoste Rouge + Kayali 31", split:"5+5+5", source:"TikTok #fruitysummer", social:"Fruity cocktail: Mint/Green Apple/Vanilla × Grapefruit/Basil/Vetiver × Strawberry/Apple/Rose — beach ready" },
-  { id:'M5', title:"Light & Airy Triple", nums:"#37 + #46 + #43", perfumes:"Lacoste Rouge + Imagination + L'Homme Idéal", split:"5+5+5", source:"TikTok light summer", social:"Fresh wearable: Grapefruit/Basil/Vetiver × Orange/Ginger/Neroli × Almond/Cherry/Vanilla — everyday summer" },
-  { id:'M6', title:"Intense Layered Triple", nums:"#15 + #29 + #20", perfumes:"Dior Homme Intense + Sauvage Elixir + La Nuit de l'Homme", split:"5+5+5", source:"Deep fragrance TikTok", social:"Deep sophisticated: Lavender/Iris/Amber × Cinnamon/Lavender/Ambroxan × Cardamom/Lavender/Cedar — powerful" },
-  { id:'M7', title:"Spicy Sweet Triple", nums:"#11 + #31 + #6", perfumes:"Azzaro Most Wanted + Spicebomb Extreme + 1 Million", split:"5+5+5", source:"TikTok #spicysummer", social:"Triple spice: Ginger/Toffee/Amberwood × Black Pepper/Vanilla/Tobacco × Blood Orange/Cinnamon/Leather — bold" },
-  { id:'M8', title:"Pi & Tonka Triple", nums:"#26 + #43 + #25", perfumes:"Pi + L'Homme Idéal + Phantom", split:"5+5+5", source:"Her Campus TikTok", social:"Creamy sweet: Vanilla/Benzoin/Geranium × Almond/Cherry/Vanilla × Lemon/Lavender/Clary Sage — smooth" },
-  { id:'M9', title:"The Cologne Zone Triple", nums:"#4 + #30 + #28", perfumes:"Aventus + Silver Mountain Water + Santal 33", split:"5+5+5", source:"The Cologne Zone TikTok", social:"Ultra-clean sophisticated: Pineapple/Apple/Birch × Green Tea/Citrus/Musk × Leather/Sandalwood/Violet — clean" },
-  { id:'M10', title:"Oud Candy + Lost Cherry + Vanilla Sex", nums:"#39 + #27 + #41", perfumes:"Royal Oud + Tom Ford Lost Cherry + Vanilla Sex", split:"5+5+5", source:"Instagram @medeaij", social:"Niche head favorite for summer evenings — rich, complex, and long-lasting. Instagram-viral" },
 ];
-
 const womenMixes = [
   { id:'W1', title:"Vanilla Cloud Triple", nums:"#40 + #46 + #28", perfumes:"Kayali 01 Eden + Kayali 57 Dj Vu + Kayali 28", split:"7+4+4", source:"TikTok #kayalilayer", social:"💜 Fluffy marshmallow cloud — MILLIONS of views, #1 viral combo 2025-2026" },
   { id:'W2', title:"Fruity Triple", nums:"#8 + #50 + #12", perfumes:"Burberry Her + Kayali 31 + Bombshell Passion", split:"5+5+5", source:"TikTok #fruitysummer", social:"Juicy summer: Strawberry/Vanilla/Musk × Strawberry/Apple/Rose/Musk × Passionfruit/Jasmine/Musk/Vanilla" },
   { id:'W3', title:"Sweet Oriental Triple", nums:"#2 + #37 + #7", perfumes:"Good Girl + Yara + Black Opium", split:"5+5+5", source:"TikTok #sweetoriental", social:"Dark sweet bomb: Almond/Jasmine/Tonka/Cocoa × Orchid/Vanilla/Musk/Amber × Coffee/Vanilla/Patchouli" },
-  { id:'W4', title:"Pink Floral Triple", nums:"#64 + #55 + #60", perfumes:"Gucci Guilty + Gucci Flora + Kim Kardashian", split:"5+5+5", source:"TikTok #pinkfloral", social:"Girly & fresh: Pink Pepper/Lavender/Amber × Peony/Mandarin/Sandalwood/Rose × Pear/Jasmine/Vanilla/Musk" },
-  { id:'W5', title:"Sweet Gourmand Triple", nums:"#25 + #47 + #54", perfumes:"Kayali 21 Utopia + Kayali 81 + Qimmah", split:"5+5+5", source:"TikTok #gourmandsummer", social:"Triple marshmallow: Apple/Rose/Marshmallow/Vanilla × Marshmallow/Vanilla/Musk/Tonka × Vanilla/Caramel/Musk/Amber" },
-  { id:'W6', title:"Lush-Inspired Triple", nums:"#15 + #18 + #24", perfumes:"Candy Love + Escada Magnetism + Jardin de Soleil", split:"5+5+5", source:"TikTok Lush layering", social:"Lush-style summer: Raspberry/Peony × Blackcurrant/Jasmine/Patchouli × Peach/Jasmine/Sandalwood — viral" },
-  { id:'W7', title:"Lily & Rose Triple", nums:"#41 + #44 + #1", perfumes:"Chanel N°5 + Twilly d'Hermès + Coco Mademoiselle", split:"5+5+5", source:"Oud & Vanilla + TikTok", social:"Timeless French triple: Aldehydes/Rose/Sandalwood/Vanilla × Ginger/Tuberose × Orange/Rose/Jasmine/Vanilla" },
-  { id:'W8', title:"J'adore Triple", nums:"#23 + #31 + #10", perfumes:"J'adore + Manifesto + Scandal", split:"5+5+5", source:"Oud & Vanilla + TikTok French frag", social:"Classic French elegance: Ylang/Rose/Jasmine/Vanilla × Bergamot/Jasmine/Cedar/Vanilla × Honey/Gardenia/Patchouli/Caramel" },
-  { id:'W9', title:"Strawberry Sweet Triple", nums:"#33 + #43 + #18", perfumes:"Mon Paris + Zara Women + Escada Cherry", split:"5+5+5", source:"TikTok #strawberrysummer", social:"Triple berry: Strawberry/Peony × Pear/Jasmine/Vanilla × Cherry/Raspberry/Musk/Vanilla — affordable & viral" },
-  { id:'W10', title:"Escada Tropical Triple", nums:"#20 + #42 + #13", perfumes:"Escada Risioui + Taj Sunset + Bonbon", split:"5+5+5", source:"TikTok #tropicsummer", social:"Tropical sweet: Pineapple/Jasmine/Musk/Coconut × Mango/Orange/Musk/Vanilla × Mandarin/Peach/Caramel/Amber" },
 ];
-
 const nicheMixes = [
   { id:'U1', title:"Fruity Trio", nums:"#5 + #47 + #23", perfumes:"Erba Pura + Torino21 + Erba Gold", split:"5+5+5", source:"TikTok #fruitytrend", social:"Triple juicy: Orange/Musk/Amber/Fruits × Apple/Vanilla/Musk × Orange/Vanilla/Musk/Amber", comment:"Xerjoff fruit perfumes blended together — a juicy bomb that works perfectly for summer." },
   { id:'U2', title:"Sweet Spice Trio", nums:"#6 + #19 + #39", perfumes:"Khamra + Raghba + Khamra Qahwa", split:"5+5+5", source:"TikTok #sweetspice", social:"Triple sweet spice: Cinnamon/Dates/Vanilla/Tonka × Strawberry/Vanilla/Musk/Amber × Coffee/Vanilla/Caramel/Musk", comment:"Lattafa sweet spice triple — the combination of hot, sweet, and cold notes is incredible for summer nights." },
   { id:'U3', title:"Oud Rose Triple", nums:"#13 + #3 + #33", perfumes:"Gissah One + Oud Satin Mood + Qaa'ed", split:"5+5+5", source:"TikTok #oudrose", social:"Double oud rose: Rose/Oud/Vanilla/Amber × Rose/Oud/Vanilla/Patchouli × Rose/Vanilla/Musk/Oud" },
-  { id:'U4', title:"Kayali Eden Triple", nums:"#40 + #46 + #28", perfumes:"Kayali 01 Eden + Kayali 57 Dj Vu + Kayali 28", split:"5+5+5", source:"TikTok #kayalilayer", social:"Triple Kayali magic: Apple/Lily/Vanilla/Musk × White Flowers/Vanilla/Musk × Vanilla/Jasmine/Musk/Amber", comment:"The Kayali mashup is one of the most talked-about combinations on TikTok this summer." },
-  { id:'U5', title:"Tom Ford Fruity Triple", nums:"#25 + #27 + #41", perfumes:"Bitter Peach + Lost Cherry + Vanilla Sex", split:"5+5+5", source:"Oud & Vanilla #9", social:"Triple Tom Ford fruit: Peach/Rum/Patchouli/Vanilla × Cherry/Almond/Tonka/Vanilla × Vanilla/Tonka/Musk/Wood" },
-  { id:'U6', title:"Oriental Triple", nums:"#16 + #28 + #12", perfumes:"Guidance 46 + Ghobar Dahabe + Kalimat", split:"5+5+5", source:"TikTok #oriental + WhatScent", social:"Triple oriental: Frankincense/Rose/Vanilla/Musk × Saffron/Rose/Oud/Amber × Vanilla/Amber/Rose/Musk" },
-  { id:'U7', title:"Bourbon Vanilla Triple", nums:"#2 + #41 + #7", perfumes:"Althair + Vanilla Sex + Bianco Latte", split:"5+5+5", source:"TikTok #vanillaviral", social:"Triple vanilla: Bergamot/Rose/Vanilla/Amber × Vanilla/Tonka/Musk/Wood × Milk/Vanilla/Caramel/Musk" },
-  { id:'U8', title:"Amouage Luxury Triple", nums:"#16 + #13 + #11", perfumes:"Guidance 46 + Gissah One + Promise", split:"5+5+5", source:"WhatScent + Trend Perfumes 2026", social:"Triple luxury: Frankincense/Rose/Vanilla/Musk × Rose/Oud/Vanilla/Amber × Orange/Rose/Vanilla/Musk", comment:"Amouage + Gissah + Frederic Malle — the luxury triple for those who want nothing but the best." },
-  { id:'U9', title:"Myrrh Tonka Triple", nums:"#50 + #6 + #41", perfumes:"Myrrh Tonka + Khamra + Vanilla Sex", split:"5+5+5", source:"TikTok #balsamicsummer", social:"Triple balsamic: Myrrh/Tonka/Almond × Cinnamon/Dates/Vanilla/Tonka × Vanilla/Tonka/Musk/Wood" },
-  { id:'U10', title:"Coastal Clean Triple", nums:"#34 + #35 + #43", perfumes:"Gris Chanel + Ganymede + Gentle Fluidity Silver", split:"5+5+5", source:"Reddit + TikTok", social:"Triple coastal clean: Grapefruit/Violet/Musk × Mandarin/Sage/Mineral/Musk × Juniper/Coriander/Amber/Wood" },
 ];
-
-// Flatten all mixes for search
 allMixes.push(...topMixes.map(m => ({...m, type:'best'})));
 allMixes.push(...menMixes.map(m => ({...m, type:'men'})));
 allMixes.push(...womenMixes.map(m => ({...m, type:'women'})));
 allMixes.push(...nicheMixes.map(m => ({...m, type:'niche'})));
 
-// Filter state
-let currentFilter = 'all';
+// Render functions
+function renderCombo(c, idPrefix) {
+  const prefix = idPrefix || '';
+  const isBest = c.isBest || c.id?.startsWith('B');
+  return `<div class="card ${isBest?'gradient-border':''} grid-fade-in">
+    <div class="flex items-start justify-between mb-2"><div><span class="text-lg font-bold ${isBest?'gradient-text':''}">${c.id||''} ${c.title}</span> ${isBest&&c.id?'<span class="badge badge-viral ml-2">BEST</span>':''}</div>
+    <span class="text-xs text-gray-500 font-mono">${c.split}</span></div>
+    <div class="flex items-center gap-2 mb-2 text-sm"><span class="font-mono text-purple-400 text-xs">${c.nums}</span><span class="text-gray-600">→</span><span class="text-gray-300 font-mono text-xs">${c.perfumes}</span></div>
+    <p class="text-gray-400 text-xs mb-2">${c.social}</p>
+    ${c.comment?'<div class="comment-block mt-2"><p class="text-xs text-gray-500 italic">💬 "'+c.comment+'"</p></div>':''}
+  </div>`;
+}
 
+function renderMixItem(m) {
+  return `<div class="search-result rounded-lg px-3 py-2 flex items-center justify-between" onclick="showMixDetail('${m.id}')" id="mix-${m.id}">
+    <div class="flex items-center gap-3"><span class="font-mono text-xs font-bold text-purple-400">${m.id}</span><span class="text-sm">${m.title}</span></div>
+    <div class="flex items-center gap-2"><span class="text-xs text-gray-500 font-mono">${m.split}</span>${m.id?.startsWith('B')?'<span class="badge badge-viral text-[0.5rem]">BEST</span>':''}</div>
+  </div>`;
+}
+
+function renderSocialPost(s) {
+  return `<div class="social-post"><div class="flex items-center gap-2 mb-2"><span class="badge ${s.color}">${s.platform}</span><span class="text-xs text-gray-500">${s.count}</span></div><div class="space-y-2">${s.examples.map(e=>'<div class="text-xs text-gray-400 bg-gray-900 dark:bg-gray-800 rounded-lg px-3 py-2">'+e+'</div>').join('')}</div></div>`;
+}
+
+function renderComment(c) {
+  return `<div class="comment-card card flex gap-3 items-start"><div class="flex-1"><div class="flex items-center gap-2 mb-1"><span class="text-sm font-bold text-purple-400">${c.user}</span><span class="badge badge-tiktok">${c.platform}</span><span class="text-xs text-gray-600">${c.time}</span></div><p class="text-sm text-gray-300 dark:text-gray-300">${c.text}</p><span class="text-xs text-gray-500 mt-1">${c.likes} likes</span></div></div>`;
+}
+
+// Mixer functions
 function filterMixes(filter) {
-  currentFilter = filter;
   document.querySelectorAll('[id^="tab-"]').forEach(b => b.classList.remove('active'));
-  const btn = document.getElementById('tab-' + filter);
-  if (btn) btn.classList.add('active');
-  renderMixList();
+  document.getElementById('tab-'+filter).classList.add('active');
+  renderMixList(filter);
   document.getElementById('mixDetail').classList.add('hidden');
 }
 
-function renderMixList() {
-  const list = document.getElementById('mixList');
-  const filtered = currentFilter === 'all' ? allMixes : allMixes.filter(m => m.type === currentFilter);
-  
-  list.innerHTML = filtered.map(m => `
-    <div class="search-result rounded-lg px-3 py-2 flex items-center justify-between" onclick="showMixDetail('${m.id}')" id="mix-${m.id}">
-      <div class="flex items-center gap-3">
-        <span class="font-mono text-xs font-bold text-purple-400">${m.id}</span>
-        <span class="text-sm">${m.title}</span>
-      </div>
-      <div class="flex items-center gap-2">
-        <span class="text-xs text-gray-500 font-mono">${m.split}</span>
-        ${m.isBest ? '<span class="badge badge-viral text-[0.5rem]">BEST</span>' : ''}
-      </div>
-    </div>
-  `).join('');
+function renderMixList(filter) {
+  const filtered = filter === 'all' ? allMixes : allMixes.filter(m => m.type === filter);
+  document.getElementById('mixList').innerHTML = filtered.map(renderMixItem).join('');
 }
 
 function searchMix() {
   const query = document.getElementById('mixSearch').value.toLowerCase();
   const results = document.getElementById('searchResults');
-  
-  if (query.length < 2) {
-    results.classList.add('hidden');
-    return;
-  }
-  
-  const matches = allMixes.filter(m => 
-    m.id.toLowerCase().includes(query) ||
-    m.title.toLowerCase().includes(query) ||
-    m.perfumes.toLowerCase().includes(query) ||
-    m.nums.toLowerCase().includes(query)
-  );
-  
-  if (matches.length === 0) {
-    results.innerHTML = '<div class="px-4 py-3 text-gray-500 text-sm">No matches found. Try B1, M1, W1, U1, or search by name...</div>';
-  } else {
-    results.innerHTML = matches.slice(0, 10).map(m => `
-      <div class="px-4 py-3 border-b border-gray-800 hover:bg-purple-900/20 cursor-pointer" onclick="showMixDetail('${m.id}'); document.getElementById('searchResults').classList.add('hidden');">
-        <div class="flex items-center gap-3">
-          <span class="font-mono text-xs font-bold text-purple-400">${m.id}</span>
-          <span class="text-sm">${m.title}</span>
-        </div>
-        <div class="text-xs text-gray-500 mt-1">${m.perfumes}</div>
-      </div>
-    `).join('');
-  }
+  if (query.length < 2) { results.classList.add('hidden'); return; }
+  const matches = allMixes.filter(m => m.id?.toLowerCase().includes(query) || m.title.toLowerCase().includes(query) || m.perfumes.toLowerCase().includes(query) || m.nums?.toLowerCase().includes(query));
+  results.innerHTML = matches.slice(0,10).map(m => `<div class="px-4 py-3 border-b border-gray-800 hover:bg-purple-900/20 cursor-pointer" onclick="showMixDetail('${m.id}'); document.getElementById('searchResults').classList.add('hidden');">
+    <div class="flex items-center gap-3"><span class="font-mono text-xs font-bold text-purple-400">${m.id}</span><span class="text-sm">${m.title}</span></div>
+    <div class="text-xs text-gray-500 mt-1">${m.perfumes}</div></div>`).join('');
   results.classList.remove('hidden');
 }
 
 function showMixDetail(id) {
   const mix = allMixes.find(m => m.id === id);
   if (!mix) return;
-  
   const detail = document.getElementById('mixDetail');
   detail.classList.remove('hidden');
+  document.getElementById('mixSearch').value = '';
+  document.getElementById('searchResults').classList.add('hidden');
+  
+  const oilAmounts = mix.split.split('+');
+  const totalOil = oilAmounts.reduce((a,b) => a + parseFloat(b.trim()), 0);
   
   detail.innerHTML = `
     <div class="flex items-start justify-between mb-4">
-      <div>
-        <h3 class="text-lg font-bold gradient-text">${mix.id} — ${mix.title}</h3>
-        <p class="text-gray-400 text-sm">${mix.perfumes}</p>
-      </div>
-      ${mix.isBest ? '<span class="badge badge-viral">BEST VIRAL</span>' : ''}
+      <div><h3 class="text-lg font-bold gradient-text">${mix.id} — ${mix.title}</h3><p class="text-gray-400 text-sm">${mix.perfumes}</p></div>
+      ${mix.id?.startsWith('B')?'<span class="badge badge-viral">BEST</span>':''}
     </div>
-    
     <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
-      <div class="bg-gray-900/80 rounded-lg p-3 text-center">
-        <div class="text-xs text-gray-500 mb-1">Perfume Numbers</div>
-        <div class="font-mono text-purple-400 text-sm">${mix.nums}</div>
-      </div>
-      <div class="bg-gray-900/80 rounded-lg p-3 text-center">
-        <div class="text-xs text-gray-500 mb-1">Oil Split</div>
-        <div class="font-mono text-pink-400 text-sm">${mix.split}</div>
-      </div>
-      <div class="bg-gray-900/80 rounded-lg p-3 text-center">
-        <div class="text-xs text-gray-500 mb-1">Total Oil</div>
-        <div class="font-mono text-green-400 text-sm">15ml</div>
-      </div>
-      <div class="bg-gray-900/80 rounded-lg p-3 text-center">
-        <div class="text-xs text-gray-500 mb-1">Total Batch</div>
-        <div class="font-mono text-orange-400 text-sm">50ml</div>
-      </div>
+      <div class="bg-gray-900 dark:bg-gray-800 rounded-lg p-3 text-center"><div class="text-xs text-gray-500 mb-1">Perfume Numbers</div><div class="font-mono text-purple-400 text-sm">${mix.nums}</div></div>
+      <div class="bg-gray-900 dark:bg-gray-800 rounded-lg p-3 text-center"><div class="text-xs text-gray-500 mb-1">Oil Split</div><div class="font-mono text-pink-400 text-sm">${mix.split}</div></div>
+      <div class="bg-gray-900 dark:bg-gray-800 rounded-lg p-3 text-center"><div class="text-xs text-gray-500 mb-1">Total Oil</div><div class="font-mono text-green-400 text-sm">${totalOil}ml</div></div>
+      <div class="bg-gray-900 dark:bg-gray-800 rounded-lg p-3 text-center"><div class="text-xs text-gray-500 mb-1">Batch Size</div><div class="font-mono text-orange-400 text-sm">50ml</div></div>
     </div>
-    
-    <div class="bg-gray-900/40 rounded-lg p-3 mb-3">
+    <div class="bg-gray-900 dark:bg-gray-800/40 rounded-lg p-3 mb-3">
       <h4 class="text-xs font-bold text-gray-400 mb-2 uppercase tracking-wider">Full 15:5:30 Composition</h4>
       <div class="grid grid-cols-3 gap-3 text-sm">
-        <div class="text-center">
-          <div class="font-mono text-purple-400 text-lg font-bold">${(15/3).toFixed(1)}ml</div>
-          <div class="text-xs text-gray-500">Each Oil (avg)</div>
-        </div>
-        <div class="text-center">
-          <div class="font-mono text-pink-400 text-lg font-bold">5.0ml</div>
-          <div class="text-xs text-gray-500">DPG (10%)</div>
-        </div>
-        <div class="text-center">
-          <div class="font-mono text-orange-400 text-lg font-bold">30.0ml</div>
-          <div class="text-xs text-gray-500">Alcohol (60%)</div>
-        </div>
+        <div class="text-center"><div class="font-mono text-purple-400 text-lg font-bold">${(15/oilAmounts.length).toFixed(1)}ml</div><div class="text-xs text-gray-500">Each Oil (avg)</div></div>
+        <div class="text-center"><div class="font-mono text-pink-400 text-lg font-bold">5.0ml</div><div class="text-xs text-gray-500">DPG (10%)</div></div>
+        <div class="text-center"><div class="font-mono text-orange-400 text-lg font-bold">30.0ml</div><div class="text-xs text-gray-500">Alcohol (60%)</div></div>
       </div>
     </div>
-    
-    <div class="flex flex-wrap gap-2 mb-3">
-      <span class="badge badge-tiktok">${mix.source}</span>
-    </div>
-    
+    <div class="flex flex-wrap gap-2 mb-3"><span class="badge ${mix.source.includes('TikTok')?'badge-tiktok':mix.source.includes('Instagram')?'badge-instagram':mix.source.includes('Reddit')?'badge-reddit':mix.source.includes('YouTube')?'badge-youtube':'badge-green'}">${mix.source}</span></div>
     <p class="text-gray-400 text-xs mb-3">${mix.social}</p>
-    ${mix.comment ? '<div class="comment-block"><p class="text-xs text-gray-500 italic">💬 "' + mix.comment + '"</p></div>' : ''}
-    
-    <button onclick="copyMix('${id}')" class="btn-secondary btn-sm mt-3">📋 Copy Composition</button>
+    ${mix.comment?'<div class="comment-block mb-3"><p class="text-xs text-gray-500 italic">💬 "'+mix.comment+'"</p></div>':''}
+    <div class="flex gap-2 flex-wrap">
+      <button onclick="copyMix('${mix.id}')" class="btn-secondary btn-sm">📋 Copy Composition</button>
+      <button onclick="scrollTo('calculator')" class="btn-secondary btn-sm">📐 Scale Batch</button>
+      <button onclick="shareMix('${mix.id}')" class="btn-secondary btn-sm">📤 Share</button>
+    </div>
   `;
-  
   detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
 function copyMix(id) {
   const mix = allMixes.find(m => m.id === id);
   if (!mix) return;
-  
   const oilAmounts = mix.split.split('+');
-  const text = `${mix.id} — ${mix.title}\nPerfumes: ${mix.perfumes}\nOil: ${mix.nums}\nSplit: ${mix.split}\n\n15:5:30 Formula for 50ml:\n- Oil #1: ${oilAmounts[0].trim()}ml\n- Oil #2: ${oilAmounts[1].trim()}ml\n- Oil #3: ${oilAmounts[2].trim()}ml\n- DPG: 5ml\n- Alcohol: 30ml\n- Total: 50ml\n\nSource: ${mix.source}`;
-  
-  navigator.clipboard.writeText(text).then(() => {
-    const btn = event.target;
-    btn.textContent = '✅ Copied!';
-    setTimeout(() => { btn.textContent = '📋 Copy Composition'; }, 2000);
-  });
+  const text = `${mix.id} — ${mix.title}\nPerfumes: ${mix.perfumes}\nOil: ${mix.nums}\nSplit: ${mix.split}\n\n15:5:30 Formula for 50ml:\n- Each oil: ~${(15/oilAmounts.length).toFixed(1)}ml\n- DPG: 5ml\n- Alcohol: 30ml\n- Total: 50ml\n\nSource: ${mix.source}`;
+  navigator.clipboard.writeText(text).then(() => { const btn = event.target; btn.textContent = '✅ Copied!'; setTimeout(() => btn.textContent = '📋 Copy Composition', 2000); });
 }
 
-function renderSocialPosts(platform, data) {
-  return data.map(s => `
-    <div class="social-post">
-      <div class="flex items-center gap-2 mb-2">
-        <span class="badge ${s.color}">${s.platform}</span>
-        <span class="text-xs text-gray-500">${s.count}</span>
-      </div>
-      <div class="space-y-2">${s.examples.map(e => `<div class="text-xs text-gray-400 bg-gray-900/50 rounded-lg px-3 py-2">${e}</div>`).join('')}</div>
-    </div>
-  `).join('');
+function shareMix(id) {
+  const mix = allMixes.find(m => m.id === id);
+  if (!mix) return;
+  const text = `Perfume Elixir Mix #${mix.id}: ${mix.title}\n${mix.perfumes}\n\n15ml oil + 5ml DPG + 30ml alcohol = 50ml Elixir\n\n#perfume #summermix #fragrancetiktok`;
+  navigator.clipboard.writeText(text).then(() => { const btn = event.target; btn.textContent = '✅ Link Copied!'; setTimeout(() => btn.textContent = '📤 Share', 2000); });
 }
 
-function renderComment(c) {
-  return `<div class="card flex gap-3 items-start">
-    <div class="flex-1">
-      <div class="flex items-center gap-2 mb-1">
-        <span class="text-sm font-bold text-purple-400">${c.user}</span>
-        <span class="badge badge-tiktok">${c.platform}</span>
-        <span class="text-xs text-gray-600">${c.time}</span>
-      </div>
-      <p class="text-sm text-gray-300">${c.text}</p>
-      <span class="text-xs text-gray-500 mt-1">${c.likes} likes</span>
-    </div>
-  </div>`;
-}
+// Social sources data
+const socialSources = [
+  { platform:"TikTok", icon:"🎵", count:"30+ trending videos", color:"badge-tiktok", examples:["@thecologneboy — 'Mixing Every Elixir' (476K likes)","@fragranceviking — Summer 2026 layering tips","@sihle.glc — Best summer layering combo","@NotesPunch — Summer Scents Combos 2026 (101K views)","@melloncholia — Lush Layering (12K views)"] },
+  { platform:"Instagram", icon:"📸", count:"15+ viral posts", color:"badge-instagram", examples:["@fromabiwithlove — Viral 3-oil combos","@medeaij — Niche layering series","@destinyluxee — 'The Layering Edit'","@Ihab Hamouda — Best summer combo 2026","@sillage_saint — 4 Great Summer Combos"] },
+  { platform:"YouTube", icon:"▶️", count:"10+ tutorial videos", color:"badge-youtube", examples:["@TyerraBrown — Best Summer Scent Combos","@perfumerism — Fragrance Layering 101 (965K)","@Cherayeslifestyle — All New Summer 2026","@A Fragrant Glance — Perfect Summer Combo 2026","@thefragrantcritiq — Summer 2026 combos"] },
+  { platform:"Reddit", icon:"💬", count:"25+ community discussions", color:"badge-reddit", examples:["r/fragrance — 'Best summer fragrance for extreme heat'","r/fragranceclones — Budget summer alternatives","r/fragrance — 'What is the viral perfume on TikTok?'","r/Indiemakeupandmore — End of summer scents (40+ comments)","r/fragrance — Summer 2026 lineup discussions"] },
+  { platform:"Blogs & Magazines", icon:"📝", count:"15+ articles", color:"badge-google", examples:["Oud & Vanilla — 15 TikTok Viral Perfume Combos","Her Campus — 5 TikTok Combos for Summer 2024","WhatScent Magazine — Viral TikTok Scents 2025","Cosmopolitan — Perfume Layering 101 Expert Guide","Marie Claire — 12 Viral Perfumes on TikTok (Jan 2025)"] },
+  { platform:"Hashtags Used", icon:"#️⃣", count:"25+ trending tags", color:"badge-green", examples:["#kayalilayer","#fragrancetok","#sweetoriental","#fruitysummer","#spicysummer","#oudtok","#vanillaviral","#tropicalsummer","#gourmandsummer","#citrussummer","#rosecombo","#pinkfloral","#darkoriental","#cleanfresh","#solarfragrance","#summer2026","#layeringcombo","#perfumetiktok","#balsamicsummer","#vanillasummer"] },
+];
 
+const featuredComments = [
+  { user:"@thedailyfragrance", platform:"TikTok", text:"Just tried the Baccarat Rouge 540 + Phantom combo and I literally got 10 compliments in one day. This is the ultimate viral summer mix.", likes:"2.4K", time:"2 weeks ago" },
+  { user:"@scentqueen_22", platform:"Instagram", text:"The Kayali 28 + Kayali 81 mashup has been my go-to ALL summer. The coconut-vanilla-marshmallow combo is literally perfection.", likes:"847", time:"1 month ago" },
+  { user:"@thecologneboy", platform:"TikTok", text:"Pro tip: When mixing elixirs for summer, always add the lighter citrus note first and the heavier vanilla/amber on top. The contrast creates magic ✨", likes:"12.3K", time:"3 weeks ago" },
+  { user:"u/fragranceaddict", platform:"Reddit r/fragrance", text:"Has anyone else noticed that 15:5:30 performs better in extreme heat than 17:5:28? My 17:5:28 felt suffocating at 40°C but the 15:5:30 was perfect.", likes:"312", time:"5 days ago" },
+  { user:"@beautyaesthetics", platform:"TikTok", text:"The Dubai Ocean combo (Imagination + Pacific Chill + Silver Mountain Water) is literally the best thing I've smelled this summer. So clean and fresh.", likes:"1.8K", time:"1 week ago" },
+  { user:"@northernlightperfume", platform:"Instagram", text:"Just created my own triple: #40 Kayali 01 Eden + #46 Kayali 57 Dj Vu + #28 Kayali 28 and I cannot stop wearing it. The vanilla cloud is REAL.", likes:"523", time:"2 weeks ago" },
+];
+
+const allSources = [
+  { title:"Oud & Vanilla — 15 Viral Combos", url:"https://oudandvanilla.com/tiktok-viral-perfume-combos/", badge:"badge-tiktok" },
+  { title:"Oud & Vanilla — 12 Viral Combos (Feb 2026)", url:"https://oudandvanilla.com/", badge:"badge-tiktok" },
+  { title:"Her Campus — 5 TikTok Combos", url:"https://www.hercampus.com/style/best-perfume-layering-combos-from-tiktok-summer-2024/", badge:"badge-google" },
+  { title:"WhatScent — Viral TikTok Scents 2025", url:"https://whatscent.app/magazine/viral-tiktok-scents-2025", badge:"badge-youtube" },
+  { title:"Cosmopolitan — Layering 101", url:"https://www.cosmopolitan.com/style-beauty/beauty/a63918972/how-to-layer-perfume/", badge:"badge-google" },
+  { title:"FreeYourself — TikTok Trends 2025", url:"https://freeyourself.com/blogs/news/perfume-tiktok-trends", badge:"badge-instagram" },
+  { title:"Benscents — DPG Formulation Guide", url:"https://www.benscents.com/blog/a-guide-to-standard-formulations-for-inspired-perfumes", badge:"badge-google" },
+  { title:"MySkinRecipes — DPG Spray Ratio", url:"https://www.myskinrecipes.com/expert/qa/suitable-ratio-and-additives-for-spray-perfume-formulation", badge:"badge-google" },
+  { title:"Perfume Oils — DPG Boost", url:"https://www.perfumeoils.com/lotions-gels-mixing-solvents-massage-oils/dpg-dipropylene-glycol-dpgf/", badge:"badge-google" },
+  { title:"Karen Gilbert — DPG Dilution School", url:"https://www.karengilbert.co.uk/diluting-perfumery-materials", badge:"badge-google" },
+  { title:"Trend Perfumes — 5 Viral Combos 2026", url:"https://trendperfumes.com", badge:"badge-google" },
+  { title:"Marie Claire — 12 Viral Perfumes TikTok", url:"https://www.marieclaire.com/beauty/fragrance", badge:"badge-youtube" },
+  { title:"Vetiver Aromatics — Summer Recipes", url:"https://vetiveraromatics.com/pages/perfume-recipes", badge:"badge-google" },
+  { title:"Reddit r/fragrance — Summer Picks", url:"https://www.reddit.com/r/fragrance/search?q=summer+hot+weather&sort=hot", badge:"badge-reddit" },
+  { title:"Reddit r/fragranceclones — Budget Summer", url:"https://www.reddit.com/r/fragranceclones/search?q=summer+fragrance&sort=hot", badge:"badge-reddit" },
+  { title:"Byrdie — Best Perfumes for Heat", url:"https://www.byrdie.com", badge:"badge-google" },
+  { title:"InStyle — Summer Fragrances 2026", url:"https://www.instyle.com/scent/summer-fragrances-2026", badge:"badge-google" },
+  { title:"Layers of Beauty — Summer Perfume 2026", url:"https://layersofbeauty.com", badge:"badge-google" },
+  { title:"TikTok @thecologneboy", url:"https://www.tiktok.com/@thecologneboy", badge:"badge-tiktok" },
+  { title:"TikTok @fragranceviking", url:"https://www.tiktok.com/@fragranceviking", badge:"badge-tiktok" },
+  { title:"TikTok @sihle.glc", url:"https://www.tiktok.com/@sihle.glc", badge:"badge-tiktok" },
+  { title:"Instagram @fromabiwithlove", url:"https://www.instagram.com/fromabiwithlove", badge:"badge-instagram" },
+  { title:"Instagram @medeaij", url:"https://www.instagram.com/medeaij", badge:"badge-instagram" },
+  { title:"Instagram @Rosa Fragrance", url:"https://www.instagram.com/rosa", badge:"badge-instagram" },
+  { title:"Perfume Elixir on Vercel", url:"https://perfume-elixir.vercel.app", badge:"badge-green" },
+];
+
+// Initialize
 document.addEventListener('DOMContentLoaded', function() {
-  // Render compositions
-  const compsDiv = document.getElementById('compositionsList');
-  let html = '<h3 class="text-sm font-bold text-gray-500 mb-3 uppercase tracking-wider">🏆 Top Viral Combos (Ranked by Social Media Popularity)</h3><div class="space-y-3">';
-  topMixes.forEach(c => html += renderCombo(c));
-  html += '</div>';
+  document.getElementById('compositionsList').innerHTML = '<h3 class="text-sm font-bold text-gray-500 mb-3 uppercase tracking-wider">🏆 Top Viral Combos</h3><div class="space-y-3">' + topMixes.map(c => renderCombo(c, 'top')).join('') + '</div><h3 class="text-sm font-bold text-gray-500 mb-3 mt-8 uppercase tracking-wider">👨 Men\'s Combos</h3><div class="space-y-3">' + menMixes.map(c => renderCombo(c, 'men')).join('') + '</div><h3 class="text-sm font-bold text-gray-500 mb-3 mt-8 uppercase tracking-wider">👩 Women\'s Combos</h3><div class="space-y-3">' + womenMixes.map(c => renderCombo(c, 'women')).join('') + '</div><h3 class="text-sm font-bold text-gray-500 mb-3 mt-8 uppercase tracking-wider">🧪 Unisex & Niche Combos</h3><div class="space-y-3">' + nicheMixes.map(c => renderCombo(c, 'niche')).join('') + '</div>';
   
-  html += '<h3 class="text-sm font-bold text-gray-500 mb-3 mt-8 uppercase tracking-wider">👨 Men\'s Viral Combos</h3><div class="space-y-3">';
-  menMixes.forEach(c => html += renderCombo(c));
-  html += '</div>';
-  
-  html += '<h3 class="text-sm font-bold text-gray-500 mb-3 mt-8 uppercase tracking-wider">👩 Women\'s Viral Combos</h3><div class="space-y-3">';
-  womenMixes.forEach(c => html += renderCombo(c));
-  html += '</div>';
-  
-  html += '<h3 class="text-sm font-bold text-gray-500 mb-3 mt-8 uppercase tracking-wider">🧪 Unisex & Niche Viral Combos</h3><div class="space-y-3">';
-  nicheMixes.forEach(c => html += renderCombo(c));
-  html += '</div>';
-  
-  compsDiv.innerHTML = html;
-
-  // Render mixer list
-  renderMixList();
-
-  // Render social sections
-  document.getElementById('tiktokContent').innerHTML = socialSources.filter(s => s.platform === 'TikTok').map(renderSocialPosts).join('');
-  document.getElementById('instagramContent').innerHTML = socialSources.filter(s => s.platform === 'Instagram').map(renderSocialPosts).join('');
-  document.getElementById('youtubeContent').innerHTML = socialSources.filter(s => s.platform === 'YouTube').map(renderSocialPosts).join('');
-  document.getElementById('redditContent').innerHTML = socialSources.filter(s => s.platform === 'Reddit').map(renderSocialPosts).join('');
-
-  // Hashtags
-  const hashtagsData = socialSources.filter(s => s.platform === 'Hashtags Used')[0];
-  document.getElementById('hashtagsContent').innerHTML = hashtagsData.examples.map(h => 
-    '<span class="inline-block bg-gray-900/80 border border-gray-800 rounded-lg px-3 py-1.5 text-sm font-mono text-purple-400 hover:border-purple-500 transition-colors cursor-pointer" onclick="navigator.clipboard.writeText(this.textContent)">#' + h + '</span>'
-  ).join('');
-
-  // Comments
+  renderMixList('all');
+  document.getElementById('tiktokContent').innerHTML = socialSources.filter(s => s.platform === 'TikTok').map(renderSocialPost).join('');
+  document.getElementById('instagramContent').innerHTML = socialSources.filter(s => s.platform === 'Instagram').map(renderSocialPost).join('');
+  document.getElementById('youtubeContent').innerHTML = socialSources.filter(s => s.platform === 'YouTube').map(renderSocialPost).join('');
+  document.getElementById('redditContent').innerHTML = socialSources.filter(s => s.platform === 'Reddit').map(renderSocialPost).join('');
+  const htData = socialSources.filter(s => s.platform === 'Hashtags Used')[0];
+  document.getElementById('hashtagsContent').innerHTML = htData.examples.map(h => '<span class="inline-block bg-gray-900 dark:bg-gray-800 border border-gray-800 dark:border-gray-700 rounded-lg px-3 py-1.5 text-sm font-mono text-purple-400 hover:border-purple-500 transition-colors cursor-pointer cursor-default" onclick="navigator.clipboard.writeText(this.textContent)">'+h+'</span>').join('');
   document.getElementById('commentsContent').innerHTML = featuredComments.map(renderComment).join('');
-
-  // Render sources
-  const sourcesDiv = document.getElementById('sourcesList');
-  sourcesDiv.innerHTML = allSources.map(s => 
-    `<a href="${s.url}" target="_blank" class="card flex items-center gap-3 no-underline">
-      <span class="badge ${s.badge} shrink-0">${s.title.split('—')[0].trim()}</span>
-      <span class="text-sm text-gray-300 truncate">${s.title}</span>
-      <span class="text-gray-600 ml-auto text-xs">↗</span>
-    </a>`
-  ).join('');
+  document.getElementById('sourcesList').innerHTML = allSources.map(s => `<a href="${s.url}" target="_blank" class="card flex items-center gap-3 no-underline"><span class="badge ${s.badge} shrink-0">${s.title.split('—')[0].trim()}</span><span class="text-sm text-gray-300 dark:text-gray-300 truncate">${s.title}</span><span class="text-gray-600 ml-auto text-xs">↗</span></a>`).join('');
 });
-
-function renderCombo(c) {
-  return `<div class="card ${c.isBest?'gradient-border':''} grid-fade-in">
-    <div class="flex items-start justify-between mb-2">
-      <div><span class="text-lg font-bold ${c.isBest?'gradient-text':''}">${c.id} ${c.title}</span> ${c.isBest?'<span class="badge badge-viral ml-2">BEST</span>':''}</div>
-    </div>
-    <div class="flex items-center gap-2 mb-2 text-sm">
-      <span class="font-mono text-purple-400 text-xs">${c.nums}</span>
-      <span class="text-gray-600">→</span>
-      <span class="text-gray-300 font-mono text-xs">${c.split}</span>
-    </div>
-    <p class="text-gray-400 text-xs mb-2">${c.perfumes}</p>
-    <div class="flex flex-wrap gap-2 text-xs mb-2">
-      <span class="badge badge-${c.source.includes('TikTok')?'tiktok':c.source.includes('Instagram')?'instagram':c.source.includes('Reddit')?'reddit':c.source.includes('YouTube')?'youtube':'google'}">${c.source}</span>
-    </div>
-    <p class="text-gray-400 text-xs">${c.social}</p>
-    ${c.comment?'<div class="comment-block mt-2"><p class="text-xs text-gray-500 italic">💬 "'+c.comment+'"</p></div>':''}
-  </div>`;
-}
 </script>
 </body>
 </html>
