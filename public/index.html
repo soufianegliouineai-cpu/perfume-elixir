@@ -468,29 +468,42 @@ function updateCompare() {
   const mb = allMixes.find(m => m.id === b);
   if (!ma || !mb) return;
   
-  const allNotes = [...new Set([...(ma.notes||[]), ...(mb.notes||[])])];
   const maNotes = new Set(ma.notes||[]);
   const mbNotes = new Set(mb.notes||[]);
-  const shared = [...maNotes].filter(n => mbNotes.has(n));
-  const aOnly = [...maNotes].filter(n => !mbNotes.has(n));
-  const bOnly = [...mbNotes].filter(n => !maNotes.has(n));
+  const shared = [];
+  maNotes.forEach(function(n) { if (mbNotes.has(n)) shared.push(n); });
+  const aOnly = [];
+  maNotes.forEach(function(n) { if (!mbNotes.has(n)) aOnly.push(n); });
+  const bOnly = [];
+  mbNotes.forEach(function(n) { if (!maNotes.has(n)) bOnly.push(n); });
+  
+  const maCount = ma.notes ? ma.notes.length : 0;
+  const mbCount = mb.notes ? mb.notes.length : 0;
+  const overlapPct = Math.round((shared.length / Math.max(1, maCount + mbCount - shared.length)) * 100);
+  const overlapText = shared.length > 3 ? 'Very compatible' : shared.length > 1 ? 'Moderately compatible' : 'Distinct profiles';
+  const barA = Math.min(100, (shared.length / Math.max(1, maCount)) * 100);
+  const barB = Math.min(100, (shared.length / Math.max(1, mbCount)) * 100);
   
   result.classList.remove('hidden');
-  result.innerHTML = `
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-      <div class="text-center"><div class="font-bold text-purple-400 mb-2">#${ma.id} ${ma.title}</div><div class="text-xs text-gray-400 mb-3">${ma.perfumes}</div><div class="space-y-1">${shared.map(n=>'<div class="text-xs"><span class="note-tag note-top">'+n+'</span> shared</div>').join('')}${aOnly.map(n=>'<div class="text-xs text-pink-400"><span class="note-tag note-top">'+n+'</span> Mix A only</div>').join('')}</div></div>
-      <div class="text-center"><div class="font-bold text-green-400 mb-2 text-lg">VS</div><div class="text-xs text-gray-500">Shared notes:</div><div class="text-2xl font-bold text-green-400">${shared.length}</div><div class="text-xs text-gray-500 mt-1">A unique: ${aOnly.length} | B unique: ${bOnly.length}</div></div>
-      <div class="text-center"><div class="font-bold text-pink-400 mb-2">#${mb.id} ${mb.title}</div><div class="text-xs text-gray-400 mb-3">${mb.perfumes}</div><div class="space-y-1">${shared.map(n=>'<div class="text-xs"><span class="note-tag note-top">'+n+'</span> shared</div>').join('')}${bOnly.map(n=>'<div class="text-xs text-pink-400"><span class="note-tag note-top">'+n+'</span> Mix B only</div>').join('')}</div></div>
-    </div>
-    <div class="mt-4 p-3 bg-gray-900 dark:bg-gray-800 rounded-lg">
-      <div class="text-xs text-gray-400 mb-2">Compatibility Score</div>
-      <div class="flex items-center gap-3">
-        <div class="flex-1"><div class="progress-bar"><div class="progress-fill" style="width:${Math.min(100, (shared.length / Math.max(ma.notes?.length||1,1)) * 100)}%"></div></div><div class="text-xs text-gray-500 mt-1">Mix A: ${shared.length}/${ma.notes?.length||'?'} shared</div></div>
-        <div class="flex-1"><div class="progress-bar"><div class="progress-fill" style="width:${Math.min(100, (shared.length / Math.max(mb.notes?.length||1,1)) * 100)}%"></div></div><div class="text-xs text-gray-500 mt-1">Mix B: ${shared.length}/${mb.notes?.length||'?'} shared</div></div>
-      </div>
-      <div class="mt-2 text-sm"><span class="font-bold text-green-400">${Math.round((shared.length / Math.max(1,(ma.notes?.length||0)+(mb.notes?.length||0)-shared.length)*100)}%</span> scent overlap — ${shared.length > 3 ? '🌟 Very compatible' : shared.length > 1 ? '✨ Moderately compatible' : '🔀 Distinct profiles'}</div>
-    </div>
-  `;
+  let html = '<div class="grid grid-cols-1 md:grid-cols-3 gap-4">';
+  html += '<div class="text-center"><div class="font-bold text-purple-400 mb-2">#' + ma.id + ' ' + ma.title + '</div><div class="text-xs text-gray-400 mb-3">' + ma.perfumes + '</div><div class="space-y-1">';
+  shared.forEach(function(n) { html += '<div class="text-xs"><span class="note-tag note-top">' + n + '</span> shared</div>'; });
+  aOnly.forEach(function(n) { html += '<div class="text-xs text-pink-400"><span class="note-tag note-top">' + n + '</span> Mix A only</div>'; });
+  html += '</div></div>';
+  html += '<div class="text-center"><div class="font-bold text-green-400 mb-2 text-lg">VS</div><div class="text-xs text-gray-500">Shared notes:</div><div class="text-2xl font-bold text-green-400">' + shared.length + '</div><div class="text-xs text-gray-500 mt-1">A unique: ' + aOnly.length + ' | B unique: ' + bOnly.length + '</div></div>';
+  html += '<div class="text-center"><div class="font-bold text-pink-400 mb-2">#' + mb.id + ' ' + mb.title + '</div><div class="text-xs text-gray-400 mb-3">' + mb.perfumes + '</div><div class="space-y-1">';
+  shared.forEach(function(n) { html += '<div class="text-xs"><span class="note-tag note-top">' + n + '</span> shared</div>'; });
+  bOnly.forEach(function(n) { html += '<div class="text-xs text-pink-400"><span class="note-tag note-top">' + n + '</span> Mix B only</div>'; });
+  html += '</div></div></div>';
+  html += '<div class="mt-4 p-3 bg-gray-900 dark:bg-gray-800 rounded-lg">';
+  html += '<div class="text-xs text-gray-400 mb-2">Compatibility Score</div>';
+  html += '<div class="flex items-center gap-3">';
+  html += '<div class="flex-1"><div class="progress-bar"><div class="progress-fill" style="width:' + barA + '%"></div></div><div class="text-xs text-gray-500 mt-1">Mix A: ' + shared.length + '/' + maCount + ' shared</div></div>';
+  html += '<div class="flex-1"><div class="progress-bar"><div class="progress-fill" style="width:' + barB + '%"></div></div><div class="text-xs text-gray-500 mt-1">Mix B: ' + shared.length + '/' + mbCount + ' shared</div></div>';
+  html += '</div>';
+  html += '<div class="mt-2 text-sm"><span class="font-bold text-green-400">' + overlapPct + '%</span> scent overlap - ' + overlapText + '</div>';
+  html += '</div>';
+  result.innerHTML = html;
 }
 
 // POPULATE COMPARE DROPDOWNS
